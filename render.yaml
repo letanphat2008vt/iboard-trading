@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: iboard-hose-paper-trading
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm run build:prod
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production

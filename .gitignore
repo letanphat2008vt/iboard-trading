@@ -1,0 +1,10 @@
+node_modules/
+server/node_modules/
+client/node_modules/
+client/dist/
+_UPLOAD_GITHUB/
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db

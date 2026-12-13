@@ -1,0 +1,19 @@
+{
+  "name": "vn-paper-trading-iboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vietnam Stock Market (HOSE) Paper Trading Simulator - SSI iBoard Style",
+  "scripts": {
+    "install:all": "npm install && (cd server && npm install) && (cd client && npm install)",
+    "dev": "concurrently -n API,WEB -c cyan,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "build:prod": "(cd server && npm install --omit=dev) && (cd client && npm install --include=dev && npm run build)",
+    "start": "node server/index.js",
+    "start:server": "npm --prefix server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
