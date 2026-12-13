@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0b0e14;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom ultra-thin SSI iBoard dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d1119;
+}
+::-webkit-scrollbar-thumb {
+  background: #273349;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4a68;
+}
+
+/* SSI iBoard Flash Highlight Animations on price/volume updates */
+@keyframes flashUp {
+  0% {
+    background-color: rgba(34, 197, 94, 0.42);
+    color: #ffffff;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flashDown {
+  0% {
+    background-color: rgba(239, 68, 68, 0.42);
+    color: #ffffff;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flashCeil {
+  0% {
+    background-color: rgba(217, 70, 239, 0.48);
+    color: #ffffff;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flashFloor {
+  0% {
+    background-color: rgba(6, 182, 212, 0.48);
+    color: #ffffff;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flashRef {
+  0% {
+    background-color: rgba(250, 204, 21, 0.35);
+    color: #ffffff;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flashVol {
+  0% {
+    background-color: rgba(148, 163, 184, 0.25);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-flash-up {
+  animation: flashUp 0.65s ease-out;
+}
+.animate-flash-down {
+  animation: flashDown 0.65s ease-out;
+}
+.animate-flash-ceil {
+  animation: flashCeil 0.75s ease-out;
+}
+.animate-flash-floor {
+  animation: flashFloor 0.75s ease-out;
+}
+.animate-flash-ref {
+  animation: flashRef 0.65s ease-out;
+}
+.animate-flash-vol {
+  animation: flashVol 0.55s ease-out;
+}
+
+/* Remove default number input arrows */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
